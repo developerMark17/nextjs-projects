@@ -1,0 +1,230 @@
+.xp-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 24px;
+  min-height: min(580px, calc(100vh - 190px));
+}
+
+.xp-rail {
+  position: relative;
+  display: flex;
+  gap: 14px;
+}
+
+.xp-rail-line {
+  position: relative;
+  width: 2px;
+  margin: 8px 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.xp-rail-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: scaleY(0);
+  background: linear-gradient(var(--cyan), var(--amber), var(--green));
+}
+
+.xp-rail ol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-rail li {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--quiet);
+  transition: color 0.35s, transform 0.35s;
+}
+
+.xp-rail li.is-active {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.xp-chapters {
+  position: relative;
+}
+
+.xp-chapter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(32px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.xp-chapter.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.xp-big-year {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  font-family: 'Roboto Slab', serif;
+  font-size: clamp(6rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent), transparent 70%);
+  z-index: 0;
+  user-select: none;
+}
+
+.xp-copy {
+  position: relative;
+  z-index: 1;
+  padding-top: 70px;
+}
+
+.xp-range {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.xp-copy h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.xp-company {
+  margin: 10px 0 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.xp-company span {
+  display: block;
+  margin-top: 2px;
+  color: var(--quiet);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.xp-copy ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xp-copy li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--ui-muted);
+  line-height: 1.55;
+}
+
+.xp-copy li::before {
+  content: '';
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.xp-shot {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent), transparent 60%);
+  border-radius: var(--radius);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent), transparent 82%);
+  background: #0b0d10;
+}
+
+.xp-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.xp-edu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 36px;
+  padding: 18px 22px;
+}
+
+.xp-edu span {
+  color: var(--cyan);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.xp-edu em {
+  color: var(--ui-muted);
+  font-style: normal;
+}
+
+/* Mobile / reduced motion: plain stacked list, no pinning */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .xp-stage {
+    display: block;
+    min-height: 0;
+  }
+
+  .xp-rail {
+    display: none;
+  }
+
+  .xp-chapters {
+    display: grid;
+    gap: 36px;
+  }
+
+  .xp-chapter {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .xp-big-year {
+    top: 4px;
+    right: 14px;
+    left: auto;
+    font-size: 5rem;
+  }
+
+  .xp-copy {
+    padding-top: 28px;
+  }
+}

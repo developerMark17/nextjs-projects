@@ -5,6 +5,10 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Database, Layers, Paintbrush, Server, Workflow } from 'lucide-react';
 import { CardBody, CardContainer, CardItem } from '@/components/ui/3d-card';
+import dynamic from 'next/dynamic';
+import './skillsOrbit.css';
+
+const SkillsOrbit = dynamic(() => import('./SkillsOrbit'), { ssr: false });
 
 const skillsData = [
   { name: 'HTML', icon: '/asset/tech/html.png', group: 'Core' },
@@ -79,6 +83,8 @@ export default function Skills() {
           </motion.div>
         ))}
       </motion.div>
+
+      <SkillsOrbit />
 
       <motion.div
         className="skills-grid"

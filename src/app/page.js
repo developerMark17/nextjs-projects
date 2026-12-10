@@ -1,17 +1,23 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { useTypewriter } from 'react-simple-typewriter';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Cpu, Github, Linkedin, Mail } from 'lucide-react';
 import About from './about/page';
-import Experience from './experience/experience';
+import Experience from './experience/ExperienceScroll';
 import Skills from './skills/page';
-import Project from './projects/project';
+import Project from './projects/ProjectsScroll';
+import SmoothScroll from '@/components/ScrollStory/SmoothScroll';
+
+const FleetCityScene = dynamic(() => import('@/components/ScrollStory/FleetCityScene'), { ssr: false });
 import Contact from './contact/contact';
 
-const HeroCanvas = dynamic(() => import('@/components/HeroCanvas/HeroCanvas'), { ssr: false });
+const SplineSceneBasic = dynamic(
+  () => import('@/components/HeroCanvas/SplineSceneBasic').then((mod) => mod.SplineSceneBasic),
+  { ssr: false }
+);
 
 const stats = [
   { value: '1+', label: 'Years' },
@@ -44,7 +50,6 @@ function SectionBand({ id, children, tone = 'default' }) {
 
 export default function Home() {
   const heroRef = useRef(null);
-  const modelContainerRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -61,25 +66,19 @@ export default function Home() {
     delaySpeed: 1800,
   });
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      modelContainerRef.current?.classList.add('model-loaded');
-    }, 950);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <main className="portfolio-shell">
+      <SmoothScroll />
+      <FleetCityScene />
       <motion.section
         ref={heroRef}
         id="home"
         className="hero-3d-section"
         style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
       >
-        <div ref={modelContainerRef} className="hero-model-stage" aria-hidden="true">
+        <div className="hero-model-stage" aria-hidden="true">
           <div className="hero-scan-grid" />
-          <HeroCanvas />
+          <SplineSceneBasic />
           <div className="hero-vignette" />
         </div>
 

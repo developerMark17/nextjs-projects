@@ -331,12 +331,14 @@ canvas {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 124px 0 70px;
+  pointer-events: none;
 }
 
 .hero-copy,
 .hero-command {
   overflow: hidden;
   padding: 30px;
+  pointer-events: auto;
 }
 
 .hero-copy {
@@ -1906,4 +1908,22 @@ canvas {
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
   }
+}
+
+/* Fixed 3D fleet-city scene behind the whole page */
+body {
+  isolation: isolate;
+}
+
+.fleet-city-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.fleet-city-bg canvas {
+  width: 100% !important;
+  height: 100% !important;
 }

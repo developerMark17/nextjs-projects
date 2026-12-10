@@ -14,7 +14,8 @@ const highlights = [
 ];
 
 const profilePoints = [
-  'Full-stack developer with a BCA background and a strong product mindset.',
+  'Full-stack developer at Roadcast, building GPS fleet tracking and logistics products.',
+  'BCA background, now pursuing an MCA through the IIIT Ranchi x IIT Patna online program.',
   'Focused on clean interfaces, smooth interaction, and scalable web architecture.',
   'Comfortable taking a project from wireframe to polished deployment.',
 ];
